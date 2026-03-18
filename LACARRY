@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Súper Pro Uruguay 🇺🇾</title>
+    <style>
+        /* PALETA DE COLORES DE TU IMAGEN */
+        :root {
+            --military-olive: #63563B;
+            --blue-depths: #263056;
+            --almond-joy: #F4E4C1;
+            --sleet: #92949B;
+            --white: #ffffff;
+            --sale-red: #d32f2f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--almond-joy);
+            color: var(--blue-depths);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVEGACIÓN STICKY */
+        nav {
+            background-color: var(--blue-depths);
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: var(--almond-joy);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        header {
+            background-color: var(--military-olive);
+            color: var(--almond-joy);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            border-left: 6px solid var(--blue-depths);
+            padding-left: 15px;
+            margin-top: 50px;
+            color: var(--blue-depths);
+        }
+
+        .oferta-titulo { color: var(--sale-red); border-left-color: var(--sale-red); }
+
+        /* GRID DE PRODUCTOS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--sleet);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin: 10px 0;
+            color: var(--military-olive);
+            height: 45px;
+            overflow: hidden;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--blue-depths);
+            margin: 5px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--sleet);
+            font-size: 0.9rem;
+        }
+
+        .btn-add {
+            background-color: var(--military-olive);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover { background-color: var(--blue-depths); }
+
+        /* SECCIÓN DE PAGO / CARRITO */
+        .checkout-container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 60px;
+            border: 3px solid var(--blue-depths);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .cart-summary {
+            background: var(--almond-joy);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid var(--sleet);
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 20px;
+            width: 100%;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp:hover { background-color: #128C7E; }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--military-olive);
+            font-size: 0.9rem;
+        }
+
+        /* Contador flotante */
+        #cart-count-badge {
+            background: var(--sale-red);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#ofertas">Ofertas 🔥</a>
+    <a href="#frutas">Frutas/Verduras</a>
+    <a href="#almacen">Almacén</a>
+    <a href="#bebidas">Bebidas</a>
+    <a href="#pedido" style="background: var(--military-olive); padding: 5px 10px; border-radius: 5px;">
+        Mi Pedido <span id="cart-count-badge">0</span>
+    </a>
+</nav>
+
+<header>
+    <h1>Mi Súper Online 🇺🇾</h1>
+    <p>Directo a tu puerta con la mejor calidad</p>
+</header>
+
+<div class="container">
+
+    <h2 id="ofertas" class="oferta-titulo">Ofertas Bombas 🔥</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://ardiaprod.vtexassets.com/arquivos/ids/185481/Yerba-Mate-Canarias-1-Kg-_1.jpg" alt="Yerba">
+            <h3>Yerba Mate Canarias 1kg</h3>
+            <p class="old-price">$265.00</p>
+            <p class="price">$235.00</p>
+            <button class="btn-add" onclick="agregar('Yerba Canarias 1kg', 235)">Añadir al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://geant.vtexassets.com/arquivos/ids/281696/755677.jpg" alt="Aceite">
+            <h3>Aceite Óptimo Girasol 900ml</h3>
+            <p class="old-price">$120.00</p>
+            <p class="price">$95.00</p>
+            <button class="btn-add" onclick="agregar('Aceite Optimo 900ml', 95)">Añadir al carrito</button>
+        </div>
+    </div>
+
+    <h2 id="frutas">Frutas y Verduras Frescas 🍏</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://ardiaprod.vtexassets.com/arquivos/ids/231267/Banana-Cavendish-Ecuador-Kg-_1.jpg" alt="Banana">
+            <h3>Banana Cavendish (Kg)</h3>
+            <p class="price">$109.00</p>
+            <button class="btn-add" onclick="agregar('Banana (Kg)', 109)">Añadir al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://ardiaprod.vtexassets.com/arquivos/ids/192323/Papa-Lavada-Elegida-Kg-1-654.jpg" alt="Papa">
+            <h3>Papa Blanca Lavada (Kg)</h3>
+            <p class="price">$72.00</p>
+            <button class="btn-add" onclick="agregar('Papa Blanca (Kg)', 72)">Añadir al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://ardiaprod.vtexassets.com/arquivos/ids/192276/Tomate-Perita-Elegido-Kg-1-580.jpg" alt="Tomate">
+            <h3>Tomate Perita (Kg)</h3>
+            <p class="price">$145.00</p>
+            <button class="btn-add" onclick="agregar('Tomate Perita (Kg)', 145)">Añadir al carrito</button>
+        </div>
+    </div>
+
+    <h2 id="almacen">Almacén</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://geant.vtexassets.com/arquivos/ids/315334/716181.jpg" alt="Leche">
+            <h3>Leche Conaprole Entera 1L</h3>
+            <p class="price">$42.00</p>
+            <button class="btn-add" onclick="agregar('Leche Conaprole 1L', 42)">Añadir al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://geant.vtexassets.com/arquivos/ids/201201/Dulce-De-Leche-Conaprole-500-G-1-1224.jpg" alt="Dulce Leche">
+            <h3>Dulce de Leche Conaprole 500g</h3>
+            <p class="price">$189.00</p>
+            <button class="btn-add" onclick="agregar('Dulce Leche 500g', 189)">Añadir al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://geant.vtexassets.com/arquivos/ids/192243/Arroz-Samas-Largo-Fino-1-Kg-1-399.jpg" alt="Arroz">
+            <h3>Arroz Saman Largo Fino 1kg</h3>
+            <p class="price">$59.00</p>
+            <button class="btn-add" onclick="agregar('Arroz Saman 1kg', 59)">Añadir al carrito</button>
+        </div>
+    </div>
+
+    <h2 id="bebidas">Bebidas</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://geant.vtexassets.com/arquivos/ids/198754/Refresco-Coca-Cola-Original-225-Lt-1-4770.jpg" alt="Coca">
+            <h3>Coca-Cola Original 2.25L</h3>
+            <p class="price">$168.00</p>
+            <button class="btn-add" onclick="agregar('Coca-Cola 2.25L', 168)">Añadir al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://geant.vtexassets.com/arquivos/ids/256973/593855.jpg" alt="Agua">
+            <h3>Agua Salus Sin Gas 2.25L</h3>
+            <p class="price">$65.00</p>
+            <button class="btn-add" onclick="agregar('Agua Salus 2.25L', 65)">Añadir al carrito</button>
+        </div>
+    </div>
+
+    <div id="pedido" class="checkout-container">
+        <h2>📦 Finalizar mi Pedido</h2>
+        <div class="cart-summary">
+            <p>Productos en carrito: <strong id="cart-resumen-count">0</strong></p>
+            <p>Total estimado: <strong id="total-price">$0</strong> UYU</p>
+        </div>
+
+        <input type="text" id="cliente" placeholder="Tu nombre completo">
+        <input type="text" id="direccion" placeholder="Dirección (Calle, número y barrio)">
+        
+        <label>Forma de Pago:</label>
+        <select id="metodo-pago">
+            <option value="Efectivo al recibir">Efectivo al recibir</option>
+            <option value="Tarjeta (Llevamos el POS)">Tarjeta (Llevamos el POS)</option>
+            <option value="Transferencia">Transferencia Bancaria</option>
+        </select>
+
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+            ENVIAR PEDIDO POR WHATSAPP 📲
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Mi Súper Online Uruguay. Hecho con ❤️</p>
+</footer>
+
+<script>
+    let carrito = [];
+    let total = 0;
+
+    function agregar(nombre, precio) {
+        carrito.push({nombre, precio});
+        total += precio;
+        actualizarInterfaz();
+    }
+
+    function actualizarInterfaz() {
+        document.getElementById('cart-count-badge').innerText = carrito.length;
+        document.getElementById('cart-resumen-count').innerText = carrito.length;
+        document.getElementById('total-price').innerText = "$" + total;
+    }
+
+    function enviarWhatsApp() {
+        const nombre = document.getElementById('cliente').value;
+        const dir = document.getElementById('direccion').value;
+        const pago = document.getElementById('metodo-pago').value;
+
+        if(!nombre || !dir) {
+            alert("Por favor completa tu nombre y dirección");
+            return;
+        }
+        if(carrito.length === 0) {
+            alert("El carrito está vacío");
+            return;
+        }
+
+        // Armar el mensaje para WhatsApp
+        let productosTexto = "";
+        carrito.forEach((p, index) => {
+            productosTexto += `${index + 1}. ${p.nombre} ($${p.precio})\n`;
+        });
+
+        const mensajeBase = `¡Hola! Quisiera realizar el siguiente pedido:\n\n` +
+            `*CLIENTE:* ${nombre}\n` +
+            `*DIRECCIÓN:* ${dir}\n` +
+            `*PAGO:* ${pago}\n\n` +
+            `*PRODUCTOS:*\n${productosTexto}\n` +
+            `*TOTAL:* $${total} UYU`;
+
+        // REEMPLAZA EL NÚMERO ABAJO (con el formato 598...)
+        const miNumero = "59899000000"; 
+        const url = `https://wa.me/${miNumero}?text=${encodeURIComponent(mensajeBase)}`;
+
+        // Abrir WhatsApp
+        window.open(url, '_blank');
+
+        // Limpiar después de enviar
+        if(confirm("¿Se abrió WhatsApp correctamente? Presiona OK para limpiar tu carrito.")) {
+            carrito = [];
+            total = 0;
+            document.getElementById('cliente').value = "";
+            document.getElementById('direccion').value = "";
+            actualizarInterfaz();
+            window.scrollTo(0,0);
+        }
+    }
+</script>
+
+</body>
+</html>
